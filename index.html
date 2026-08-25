@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9456617710210280"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<title>Portal Unificado de Consultas de Trânsito</title>
+
+
+<style>
+body{
+
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:#f8fafc;
+    color:#1e293b;
+    padding-bottom: 60px;
+}
+
+/* HEADER */
+.header{
+    padding:40px 20px 10px 20px;
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.subtitle {
+    text-align:center;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* SEARCH */
+.search{
+    display:flex;
+    justify-content:center;
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    padding: 15px 20px;
+    z-index: 100;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+}
+
+.search input{
+    width:100%;
+    max-width:600px;
+    padding:14px 16px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    outline:none;
+    background: white;
+    color: #1e293b;
+    font-size:16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+.search input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* CONTAINER & SECTIONS */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 22px;
+    color: #0f172a;
+    margin: 35px 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    transition: all 0.2s ease-in-out;
+    cursor:pointer;
+    border:1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color: #3b82f6;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+}
+
+.card a{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+.title-link{
+    font-weight:600;
+    font-size:16px;
+    color:#0f172a;
+    line-height: 1.4;
+}
+
+.link-text{
+    font-size:13px;
+    color:#3b82f6;
+    font-weight:500;
+    margin-top:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">Portal de Consultas de Trânsito</div>
+<div class="subtitle">Acesso rápido aos órgãos estaduais, municipais e federais</div>
+
+<div class="search">
+    <input id="busca" placeholder="Digite para buscar (ex: Alagoas, DETRAN, São Paulo, Altinópolis)...">
+</div>
+
+<div class="container" id="main-container">
+    </div>
+
+<script>
+const portalData = [
+  {
+    secao: "Órgãos Nacionais",
+    links: [
+      { nome: "DNIT", url: "https://servicos.dnit.gov.br/multas/" },
+      { nome: "PRF", url: "https://cpag.prf.gov.br/multas" },
+      { nome: "PRF RECENTE", url: "https://pesquisa-auto.prf.gov.br/#/pesquisa/consultar-debitos" },
+      { nome: "DPVAT CONSULTA", url: "https://www.seguradoralider.com.br/pages/consulta-a-pagamentos-efetuados" },
+      { nome: "DPVAT EMISSÃO", url: "https://pagamento.dpvatsegurodotransito.com.br/Home/PagamentoDpvat" }
+    ]
+  },
+  {
+    secao: "Acre (AC)",
+    links: [
+      { nome: "Detran AC", url: "https://www.ac.getran.com.br/site/apps/veiculo/consulta/filtro-consulta-veiculo.jsp" }
+    ]
+  },
+  {
+    secao: "Alagoas (AL)",
+    links: [
+      { nome: "Detran AL", url: "https://www.detran.al.gov.br/veiculos/guia_infracoes/" },
+      { nome: "Detran AL Serviços", url: "https://www.detran.al.gov.br/veiculos/" },
+      { nome: "Sefaz AL", url: "https://ipvaonline.sefaz.al.gov.br/" }
+    ]
+  },
+  {
+    secao: "Amapá (AP)",
+    links: [
+      { nome: "Detran AP", url: "https://sisget.detran.ap.gov.br/site/apps/veiculo/consulta/filtro-consulta-veiculo.jsp" }
+    ]
+  },
+  {
+    secao: "Amazonas (AM)",
+    links: [
+      { nome: "Detran AM", url: "https://digital.detran.am.gov.br/site/" },
+      { nome: "IMMU AM", url: "https://portalmobilidade.prodam.am.gov.br/" },
+      { nome: "SEFAZ AM", url: "https://online.sefaz.as.gov.br/ipva/ipva.asp" }
+    ]
+  },
+  {
+    secao: "Bahia (BA)",
+    links: [
+      { nome: "DETRAN BA", url: "https://servicos.detran.ba.gov.br/" },
+      { nome: "SEFAZ BA", url: "https://servicos.sefaz.ba.gov.br/sistemas/DSCRE/Modulos/Publico/ConsultaDebitos.aspx" },
+      { nome: "DIVIDA ATIVA BA", url: "https://servicos.sefaz.ba.gov.br/sistemas/DSCRE/Modulos/Publico/DividaAtiva.aspx" },
+      { nome: "IPVA BA", url: "https://servicos.sefaz.ba.gov.br/sistemas/IPVAA/Modulos/IPVAA/avulso_ipva.aspx" },
+      { nome: "SALVADOR BA", url: "https://transonline.salvador.ba.gov.br/conteudo/index.php/multa/nadaConsta" }
+    ]
+  },
+  {
+    secao: "Ceará (CE)",
+    links: [
+      { nome: "DETRAN CE", url: "https://sistemas.detran.ce.gov.br/central/index" },
+      { nome: "SEFAZ CE", url: "https://ipva.sefaz.ce.gov.br/#/" },
+      { nome: "DIVIDA ATIVA CE", url: "https://portaldocontribuinte.pge.ce.gov.br/consulta" }
+    ]
+  },
+  {
+    secao: "Distrito Federal (DF)",
+    links: [
+      { nome: "DETRAN DF", url: "https://portal.detran.df.gov.br/#/home" },
+      { nome: "SEFAZ DF", url: "https://ww1.receita.fazenda.df.gov.br/emissao-segunda-via/ipva" }
+    ]
+  },
+  {
+    secao: "Espírito Santo (ES)",
+    links: [
+      { nome: "DETRAN ES", url: "https://servicos.detrannet.es.gov.br/CentralVeiculo?Servico=DossieConsolidadoVeiculo" },
+      { nome: "LICENCIAMENTO ES", url: "https://servicos.detrannet.es.gov.br/CentralVeiculo?Servico=EmitirDuaLicenciamento" },
+      { nome: "IPVA ES", url: "https://servicos.detrannet.es.gov.br/CentralVeiculo?Servico=EmitirDuaIpva" }
+    ]
+  },
+  {
+    secao: "Goiás (GO)",
+    links: [
+      { nome: "DETRAN GO", url: "https://www.go.gov.br/" },
+      { nome: "SEFAZ GO", url: "https://sistemas.sefaz.go.gov.br/snc/publico/ipva/form" },
+      { nome: "DER GO", url: "https://www.goinfra.go.gov.br/multas/" }
+    ]
+  },
+  {
+    secao: "Maranhão (MA)",
+    links: [
+      { nome: "DETRAN MA", url: "https://www.detran.ma.gov.br/PortalDetran/paginas/Home.xhtml" },
+      { nome: "SEFAZ MA", url: "https://ipva.sefaz.ma.gov.br/#/consulta-debitos" }
+    ]
+  },
+  {
+    secao: "Minas Gerais (MG)",
+    links: [
+      { nome: "DETRAN MG", url: "https://detran.mg.gov.br/veiculos/situacao-do-veiculo/boleto-de-multa-de-transito" },
+      { nome: "SEFAZ MG", url: "https://veiculosmg.fazenda.mg.gov.br/" },
+      { nome: "DIVIDA ATIVA MG", url: "https://www2.fazenda.mg.gov.br/sol/ctrl/SOL/PECFORM/CONSULTA_002?ACAO=VISUALIZAR" },
+      { nome: "SISDRAM MG", url: "https://sisdram.pbh.gov.br/" },
+      { nome: "BELO HORIZONTE MG", url: "https://multas.pbh.gov.br/consulta-multa/placa-renavam" }
+    ]
+  },
+  {
+    secao: "Mato Grosso (MT)",
+    links: [
+      { nome: "DETRAN MT PÁGINA INICIAL", url: "https://www.detran.mt.gov.br/" },
+      { nome: "DETRAN MT CONSULTE SEU VEÍCULO", url: "https://www.detran.mt.gov.br/consulte-seu-veiculo" },
+      { nome: "SEFAZ MT", url: "https://www.sefaz.mt.gov.br/ipva/webrellan/ValidaVclFormIni.jsp" },
+      { nome: "DIVIDA ATIVA MT", url: "https://www.sefaz.mt.gov.br/sgda/pages/negociacaoIpva/principal.xhtml" }
+    ]
+  },
+  {
+    secao: "Mato Grosso do Sul (MS)",
+    links: [
+      { nome: "DETRAN MS", url: "https://www.meudetran.ms.gov.br/" },
+      { nome: "SEFAZ MS", url: "https://servicos.efazenda.ms.gov.br/ipvapublico/Home/Index" },
+      { nome: "DIVIDA ATIVA MS", url: "https://servicos.efazenda.ms.gov.br/dia/DividaAtiva/PortalContribuinte" }
+    ]
+  },
+  {
+    secao: "Pará (PA)",
+    links: [
+      { nome: "DETRAN PA", url: "https://www.detran.pa.gov.br/" },
+      { nome: "SEFAZ PA", url: "https://app.sefa.pa.gov.br/servicos-ipva/debitos/listarVeiculos.action" },
+      { nome: "DETRAN PA INFRAÇÕES", url: "https://sistemas-renavam.detran.pa.gov.br/sistransito/detran-web/servicos/infracao/indexConsultaInfracao.jsf" },
+      { nome: "DETRAN PA LICENCIAMENTO", url: "https://sistemas-renavam.detran.pa.gov.br/sistransito/detran-web/servicos/b/indexBLicencAnoAtual.jsf" },
+      { nome: "DETRAN PA (OUTROS ESTADOS)", url: "https://sistemas-renavam.detran.pa.gov.br/sistransito/detran-web/servicos/b/indexBInfracao.jsf" }
+    ]
+  },
+  {
+    secao: "Pernambuco (PE)",
+    links: [
+      { nome: "DETRAN PE", url: "https://www.detran.pe.gov.br/abrir-servico/srv-licenciamento-e-ipva" }
+    ]
+  },
+  {
+    secao: "Piauí (PI)",
+    links: [
+      { nome: "DETRAN PI", url: "https://www.pi.getran.com.br/site/apps/veiculo/filtroplacarenavam-consultaveiculo.jsp" },
+      { nome: "SEFAZ PI", url: "https://siatweb.sefaz.pi.gov.br/portal-publico/" }
+    ]
+  },
+  {
+    secao: "Paraíba (PB)",
+    links: [
+      { nome: "DETRAN PB", url: "https://wsdetran.pb.gov.br/detran-portal-servicos/servlet/easynat-app?op=S30" },
+      { nome: "SEFAZ PB", url: "https://www.sefaz.pb.gov.br/servirtual/ipva/emitir-dar" },
+      { nome: "LICENCIAMENTO PB", url: "https://detran.pb.gov.br/formularios/licenciamento" },
+      { nome: "BOLETO INFRAÇÕES PB", url: "https://detran.pb.gov.br/formularios/multas-consulta-e-emissao-de-boleto-bancario" }
+    ]
+  },
+  {
+    secao: "Paraná (PR)",
+    links: [
+      { nome: "DETRAN PR", url: "https://auth-cs.identidadedigital.pr.gov.br/centralautenticacao/login.html?response_type=code&client_id=979d472a84804b9f647bc185a877a8b5&redirect_uri=https%3A%2F%2Fwww.extratodebito.detran.pr.gov.br%2Fdetranextratos" },
+      { nome: "SEFAZ PR", url: "https://www.contribuinte.fazenda.pr.gov.br/ipva/faces/home" },
+      { nome: "GIT PR", url: "https://gitcidadao.paas.pr.gov.br/" },
+      { nome: "PORTAL CDN PR", url: "https://sider.der.pr.gov.br/cnd/#/" },
+      { nome: "PREF DE TOLEDO", url: "https://toledo.consultacidadao.com.br/" }
+    ]
+  },
+  {
+    secao: "Rio de Janeiro (RJ)",
+    links: [
+      { nome: "DETRAN RJ", url: "https://www.detran.rj.gov.br/consultas/consultas-drv/nada-consta.html" },
+      { nome: "SEFAZ RJ", url: "https://darj-ipva-web.fazenda.rj.gov.br/darj-ipva-web/#/" },
+      { nome: "BRADESCO", url: "https://www.ib7.bradesco.com.br/ibpfdetranrj/debitoVeiculoRJLoader.do" },
+      { nome: "RADAR", url: "https://radar.serpro.gov.br/main.html#/cidadao" },
+      { nome: "DIVIDA ATIVA RJ", url: "https://www.consultadividaativa.rj.gov.br/RDGWEBLNX/servlet/StartCISPage?PAGEURL=/cisnatural/NatLogon.html&xciParameters.natsession=Emissao_DARJ_DA" }
+    ]
+  },
+  {
+    secao: "Rio Grande do Norte (RN)",
+    links: [
+      { nome: "DETRAN RN", url: "https://portal.detran.rn.gov.br/servicos/home" },
+      { nome: "DIVIDA ATIVA RN", url: "https://divida.pge.rn.gov.br/nav/(X(1)S(cyxbpemsq4pezzqmw0yits2n))/default.aspx?AspxAutoDetectCookieSupport=1#modal" }
+    ]
+  },
+  {
+    secao: "Rio Grande do Sul (RS)",
+    links: [
+      { nome: "DETRAN RS", url: "https://pcsdetran.rs.gov.br/" },
+      { nome: "SEFAZ RS", url: "https://www.sefaz.rs.gov.br/apps/ipva/login" }
+    ]
+  },
+  {
+    secao: "Rondônia (RO)",
+    links: [
+      { nome: "DETRAN RO", url: "https://centralservicos.detran.ro.gov.br/consulta/veiculo" },
+      { nome: "SEFAZ RO", url: "https://ipva.sefin.ro.gov.br/renavam" }
+    ]
+  },
+  {
+    secao: "Roraima (RR)",
+    links: [
+      { nome: "DETRAN RR", url: "https://www.rr.getran.com.br/site/apps/veiculo/filtroplacarenavam-consultaveiculo.jsp" }
+    ]
+  },
+  {
+    secao: "Santa Catarina (SC)",
+    links: [
+      { nome: "DETRAN SC", url: "https://servicos.detran.sc.gov.br/login" }
+    ]
+  },
+  {
+    secao: "Sergipe (SE)",
+    links: [
+      { nome: "DETRAN SE", url: "https://www.detran.se.gov.br/portal/?pg=pag_multatransito" },
+      { nome: "SEFAZ SE", url: "https://www.sefaz.se.gov.br/SitePages/servico.aspx?cod=16&Url=https%3a//security.sefaz.se.gov.br/internet/publico/cleanProcess.jsp" },
+      { nome: "LICENCIAMENTO SE", url: "https://www.detran.se.gov.br/portal/?pg=pag_licenc_boleto_parcel" }
+    ]
+  },
+  {
+    secao: "Tocantins (TO)",
+    links: [
+      { nome: "DETRAN TO", url: "https://www.to.gov.br/detran/veiculos" },
+      { nome: "IPVA DARE TO", url: "https://ipva.sefaz.to.gov.br/dare.php" },
+      { nome: "IPVA EXTRATO TO", url: "https://ipva.sefaz.to.gov.br/extrato_debito.php" }
+    ]
+  },
+  {
+    secao: "Municípios de São Paulo (SP)",
+    links: [
+      { nome: "Altinópolis", url: "https://altinopolis.sipladu.com.br/" },
+      { nome: "Americana", url: "https://americana.consultacidadao.com.br/" },
+      { nome: "Amparo", url: "https://www.amparo.sp.gov.br/multa/" },
+      { nome: "Andradina", url: "https://andradina.sipladu.com.br" },
+      { nome: "Angatuba", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=7233" },
+      { nome: "Aparecida", url: "https://aparecida.consultacidadao.com.br/" },
+      { nome: "Araçariguama", url: "https://aracariguama.sipladu.com.br" },
+      { nome: "Araçatuba", url: "https://aracatuba.consultacidadao.com.br:8043/" },
+      { nome: "Araraquara", url: "https://araraquara.consultacidadao.com.br/" },
+      { nome: "Araras", url: "https://araras.consultacidadao.com.br/" },
+      { nome: "Arealva", url: "https://arealva.sipladu.com.br" },
+      { nome: "Artur Nogueira", url: "https://artur_nogueira.sipladu.com.br" },
+      { nome: "Assis", url: "https://assis.consultacidadao.com.br/" },
+      { nome: "Atatiba", url: "https://sitrami.consultacidadao.com.br/#" },
+      { nome: "Atibaia", url: "https://sindata.net.br/atibaia/6181/pesquisa/" },
+      { nome: "Bananal", url: "https://bananal.sipladu.com.br" },
+      { nome: "Bariri", url: "https://bariri.sipladu.com.br" },
+      { nome: "Barra Bonita", url: "https://barra_bonita.sipladu.com.br" },
+      { nome: "Barretos", url: "https://barretos.sipladu.com.br/" },
+      { nome: "Barueri", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=11" },
+      { nome: "Batatais", url: "https://batatais.sipladu.com.br" },
+      { nome: "Bauru", url: "https://www.emdurb.com.br/multas/consultaautoinfracaomulta" },
+      { nome: "Bebedouro", url: "https://bebedouro.sipladu.com.br" },
+      { nome: "Bertioga", url: "https://www2.admtransito.com.br/consulta/?USUARIO=bertioga-consulta" },
+      { nome: "Bocaina", url: "https://bocaina.sipladu.com.br" },
+      { nome: "Boituva", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=boituva-consulta" },
+      { nome: "Botucatu", url: "https://www2.admtransito.com.br/consulta/?USUARIO=botucatu-consulta" },
+      { nome: "Bragança Paulista", url: "https://transitobragancapaulista.consultacidadao.com.br/" },
+      { nome: "Brodowski", url: "https://brodowski.sipladu.com.br/" },
+      { nome: "Buri", url: "https://buri.sipladu.com.br" },
+      { nome: "Buritama", url: "https://buritama.sipladu.com.br" },
+      { nome: "Caçapava", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6271" },
+      { nome: "Caieiras", url: "https://caieiras.consultacidadao.com.br/" },
+      { nome: "Cajamar", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=3" },
+      { nome: "Cajati", url: "https://cajati.sipladu.com.br" },
+      { nome: "Campina do Monte Alegre", url: "https://campina_do_monte_alegre.sipladu.com.br" },
+      { nome: "Campinas", url: "http://www.emdec.com.br/eficiente/sites/portalemdec/pt-br/site.php?secao=segunda_via_boleto_multa" },
+      { nome: "Campos do Jordão", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=camposdojordao-consulta" },
+      { nome: "Capivari", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=capivari-consulta" },
+      { nome: "Caraguatatuba", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=caragua-consulta" },
+      { nome: "Carapicuíba", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=1" },
+      { nome: "Catanduva", url: "https://catanduva.consultacidadao.com.br/" },
+      { nome: "Cerqueira César", url: "https://cerqueira_cesar.sipladu.com.br" },
+      { nome: "Conchal", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6345" },
+      { nome: "Cotia", url: "https://cotia.consultacidadao.com.br/" },
+      { nome: "Cravinhos", url: "https://cravinhos.sipladu.com.br" },
+      { nome: "Cruzeiro", url: "https://cruzeiro.sipladu.com.br" },
+      { nome: "Cubatão", url: "https://www2.admtransito.com.br/consulta/?USUARIO=cubatao-consulta&ATIVIDADE=AUTUACOES" },
+      { nome: "Cunha", url: "https://cunha.sipladu.com.br" },
+      { nome: "Diadema", url: "https://diadema.consultacidadao.com.br/" },
+      { nome: "Dois Córregos", url: "https://dois_corregos.sipladu.com.br" },
+      { nome: "Eldorado", url: "https://eldorado.sipladu.com.br" },
+      { nome: "Embu", url: "http://189.57.47.194:8080/multas-municipe/home.action?municipio=8" },
+      { nome: "Embu-Guaçu", url: "https://embu_guacu.sipladu.com.br" },
+      { nome: "Florínea", url: "https://florinea.sipladu.com.br" },
+      { nome: "Franca", url: "https://transitofranca.consultacidadao.com.br/" },
+      { nome: "Franco da Rocha", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6429" },
+      { nome: "Garça", url: "https://garca.sipladu.com.br" },
+      { nome: "Guará", url: "https://guara.sipladu.com.br" },
+      { nome: "Guararema", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6467" },
+      { nome: "Guaratinguetá", url: "https://guaratingueta.consultacidadao.com.br/" },
+      { nome: "Guareí", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6471" },
+      { nome: "Guariba", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6473" },
+      { nome: "Guarujá", url: "https://www.guaruja.sp.gov.br/multas-de-transito" },
+      { nome: "Guarulhos", url: "https://www.guarulhos.sp.gov.br/consulta-de-multas-de-transito" },
+      { nome: "Hortolândia", url: "https://hortolandia.consultacidadao.com.br/" },
+      { nome: "Ibitinga", url: "https://ibitinga.sipladu.com.br" },
+      { nome: "Ibiúna", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6495" },
+      { nome: "Igaraçu do Tietê", url: "https://igaracu_do_tiete.sipladu.com.br" },
+      { nome: "Igarapava", url: "https://igarapava.sipladu.com.br" },
+      { nome: "Indaiatuba", url: "https://indaiatuba.consultacidadao.com.br/" },
+      { nome: "Ipaussu", url: "https://ipaucu.sipladu.com.br" },
+      { nome: "Ipuã", url: "https://ipua.sipladu.com.br" },
+      { nome: "Itaberá", url: "https://itabera.sipladu.com.br" },
+      { nome: "Itaí", url: "https://itai.sipladu.com.br" },
+      { nome: "Itapecerica da Serra", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=5" },
+      { nome: "Itapetininga", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6547" },
+      { nome: "Itapeva", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6549" },
+      { nome: "Itapevi", url: "https://itapevi.consultacidadao.com.br/" },
+      { nome: "Itápolis", url: "https://itapolis.sipladu.com.br" },
+      { nome: "Itaporanga", url: "https://itaporanga.sipladu.com.br" },
+      { nome: "Itaquaquecetuba", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=19" },
+      { nome: "Itararé", url: "https://radar.serpro.gov.br/main.html#/cidadao" },
+      { nome: "Itatinga", url: "https://itatinga.sipladu.com.br" },
+      { nome: "Ituverava", url: "https://ituverava.sipladu.com.br" },
+      { nome: "Jaborandi", url: "https://jaborandi.sipladu.com.br" },
+      { nome: "Jacareí", url: "https://jacarei.consultacidadao.com.br/" },
+      { nome: "Jacupiranga", url: "https://jacupiranga.sipladu.com.br" },
+      { nome: "Jaguariúna", url: "https://processamento.solutechweb.com.br/aol-jaguariuna/" },
+      { nome: "Jales", url: "https://jales.sipladu.com.br" },
+      { nome: "Jandira", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=6601" },
+      { nome: "Jarinu", url: "https://jarinu.consultacidadao.com.br/" },
+      { nome: "Jardinópolis", url: "https://jardinopolis.sipladu.com.br" },
+      { nome: "Jaú", url: "https://jau.sipladu.com.br" },
+      { nome: "Jundiaí", url: "https://jundiai.sp.gov.br/mobilidade/transito/multas-de-transito/" },
+      { nome: "Juquitiba", url: "https://juquitiba.sipladu.com.br" },
+      { nome: "Laranjal Paulista", url: "https://laranjal_paulista.sipladu.com.br" },
+      { nome: "Leme", url: "https://leme.sipladu.com.br" },
+      { nome: "Lençóis Paulista", url: "https://lencois_paulista.sipladu.com.br" },
+      { nome: "Limeira", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=6" },
+      { nome: "Lindóia", url: "https://lindoia.consultacidadao.com.br/" },
+      { nome: "Luís Antônio", url: "https://luis_antonio.sipladu.com.br" },
+      { nome: "Marília", url: "https://marilia.consultacidadao.com.br/" },
+      { nome: "Mauá", url: "https://maua.mobilidadedigital.com.br/" },
+      { nome: "Miguelópolis", url: "https://miguelopolis.sipladu.com.br" },
+      { nome: "Miracatu", url: "https://miracatu.sipladu.com.br" },
+      { nome: "Mococa", url: "https://mococa.consultacidadao.com.br/" },
+      { nome: "Mogi das Cruzes", url: "https://mogidascruzes.consultacidadao.com.br/" },
+      { nome: "Mogi Mirim", url: "https://mogimirim.consultacidadao.com.br/" },
+      { nome: "Mongaguá", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=mongagua-consulta" },
+      { nome: "Monte Alegre do Sul", url: "https://monte_alegre_do_sul.sipladu.com.br" },
+      { nome: "Monte Mor", url: "https://monte_mor.sipladu.com.br" },
+      { nome: "Morungaba", url: "https://morungaba.sipladu.com.br" },
+      { nome: "Natividade da Serra", url: "https://natividade_da_serra.sipladu.com.br" },
+      { nome: "Nova Campina", url: "https://nova_campina.sipladu.com.br" },
+      { nome: "Nova Odessa", url: "https://novaodessa.consultacidadao.com.br/" },
+      { nome: "Orlândia", url: "https://orlandia.sipladu.com.br" },
+      { nome: "Osasco", url: "https://portaltransito.com.br/multa/consultar?municipio=6789" },
+      { nome: "Ourinhos", url: "https://ourinhos.sipladu.com.br" },
+      { nome: "Panorama", url: "https://panorama.sipladu.com.br" },
+      { nome: "Paraibuna", url: "https://paraibuna.sipladu.com.br" },
+      { nome: "Patrocínio Paulista", url: "https://patrocinio_paulista.sipladu.com.br" },
+      { nome: "Paulicéia", url: "https://pauliceia.sipladu.com.br" },
+      { nome: "Paulínia", url: "https://paulinia.consultacidadao.com.br/#" },
+      { nome: "Pederneiras", url: "https://pederneiras.sipladu.com.br" },
+      { nome: "Pedregulho", url: "https://pedregulho.sipladu.com.br" },
+      { nome: "Penápolis", url: "https://penapolis.sipladu.com.br" },
+      { nome: "Pereira Barreto", url: "https://pereira_barreto.sipladu.com.br" },
+      { nome: "Piedade", url: "https://processamento.solutechweb.com.br/aol-piedade" },
+      { nome: "Pindamonhangaba", url: "https://www2.admtransito.com.br/consulta/?USUARIO=pinda-consulta" },
+      { nome: "Pinhalzinho", url: "https://pinhalzinho.sipladu.com.br" },
+      { nome: "Piracicaba", url: "https://servicossemuttran.promultonline.com.br/" },
+      { nome: "Pirapora do Bom Jesus", url: "https://pirapora_do_bom_jesus.sipladu.com.br" },
+      { nome: "Pirapozinho", url: "https://pirapozinho.sipladu.com.br" },
+      { nome: "Pirassununga", url: "https://pirassununga.consultacidadao.com.br/" },
+      { nome: "Pitangueiras", url: "https://pitangueiras.sipladu.com.br" },
+      { nome: "Poá", url: "https://poa.sp.gov.br/secretaria-de-transportes-e-mobilidade-urbana-2/" },
+      { nome: "Pontal", url: "https://pontal.sipladu.com.br" },
+      { nome: "Porangaba", url: "https://porangaba.sipladu.com.br" },
+      { nome: "Pradópolis", url: "https://pradopolis.sipladu.com.br" },
+      { nome: "Praia Grande", url: "https://radar.serpro.gov.br/main.html#/cidadao" },
+      { nome: "Presidente Epitácio", url: "https://presidente_epitacio.sipladu.com.br" },
+      { nome: "Presidente Venceslau", url: "https://presidente_wenceslau.sipladu.com.br" },
+      { nome: "Queluz", url: "https://queluz.sipladu.com.br" },
+      { nome: "Ribeirão Branco", url: "https://ribeirao_branco.sipladu.com.br" },
+      { nome: "Ribeirão Preto", url: "https://www.ribeiraopreto.sp.gov.br/rpmobi/boleto-multa" },
+      { nome: "Rio Claro", url: "https://rio_claro.sipladu.com.br" },
+      { nome: "Rio das Pedras", url: "https://rio_das_pedras.sipladu.com.br" },
+      { nome: "Rosana", url: "https://rosana.sipladu.com.br" },
+      { nome: "Salto", url: "" },
+      { nome: "Santa Bárbara d'Oeste", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=santabarbara-consulta" },
+      { nome: "Santa Cruz do Rio Pardo", url: "https://santa_cruz_do_rio_pardo.sipladu.com.br" },
+      { nome: "Santa Fé do Sul", url: "https://santa_fe_do_sul.sipladu.com.br" },
+      { nome: "Santa Isabel", url: "https://www2.admtransito.com.br/consulta/index.php?USUARIO=santabarbara-consulta" },
+      { nome: "Santa Rita do Passa Quatro", url: "https://santa_rita_do_passa_quatro.sipladu.com.br" },
+      { nome: "Santana de Parnaíba", url: "https://santanadeparnaiba.consultacidadao.com.br/" },
+      { nome: "Santo Anastácio", url: "https://santo_anastacio.sipladu.com.br" },
+      { nome: "Santo André", url: "https://sindata.net.br/SantoAndre/7057/pesquisa/" },
+      { nome: "Santos (CET)", url: "https://www.vtx2.com.br/infracoes/index.php?p=01PesqAutuacao" },
+      { nome: "Santos (Radar)", url: "https://radar.serpro.gov.br/main.html#/cidadao" },
+      { nome: "São Bernardo do Campo", url: "https://www.saobernardo.sp.gov.br/consultar-debitos" },
+      { nome: "São Caetano do Sul", url: "https://saocaetanodosul.consultacidadao.com.br/" },
+      { nome: "São Joaquim da Barra", url: "https://sao_joaquim_da_barra.sipladu.com.br" },
+      { nome: "São José do Rio Preto", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=7097" },
+      { nome: "São José dos Campos", url: "https://radar.serpro.gov.br/main.html#/cidadao-interno" },
+      { nome: "São Lourenço da Serra", url: "https://sao_lourenco_da_serra.sipladu.com.br" },
+      { nome: "São Luiz do Paraitinga", url: "https://sao_luiz_do_paraitinga.sipladu.com.br" },
+      { nome: "São Paulo", url: "https://meuveiculo.prefeitura.sp.gov.br" },
+      { nome: "São Roque", url: "https://saoroque.consultacidadao.com.br/" },
+      { nome: "São Simão", url: "https://sao_simao.sipladu.com.br" },
+      { nome: "São Vicente", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=7121" },
+      { nome: "São Sebastião", url: "https://www.transitomultas.com.br:8444/consulta/index.php" },
+      { nome: "Serrana", url: "https://serrana.sipladu.com.br" },
+      { nome: "Sertãozinho", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=7135" },
+      { nome: "Severínia", url: "https://severinia.sipladu.com.br" },
+      { nome: "Sorocaba", url: "https://www.urbes.com.br/transito-multas" },
+      { nome: "Sumaré", url: "https://sumare.consultacidadao.com.br/#" },
+      { nome: "Suzano", url: "https://suzano.sp.gov.br/transporte-e-mobilidade-urbana/autuacoes-e-pontuacoes/" },
+      { nome: "Taboão da Serra", url: "http://189.57.47.194:8080/multas-municipe/home.action?municipio=7" },
+      { nome: "Tanabi", url: "https://tanabi.sipladu.com.br" },
+      { nome: "Tarumã", url: "https://taruma.sipladu.com.br" },
+      { nome: "Taubaté", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=28" },
+      { nome: "Teodoro Sampaio", url: "https://teodoro_sampaio.sipladu.com.br" },
+      { nome: "Terra Roxa", url: "https://terra_roxa.sipladu.com.br" },
+      { nome: "Tupã", url: "https://tupa.sipladu.com.br" },
+      { nome: "Valinhos", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=12" },
+      { nome: "Várzea Paulista", url: "https://www.dcctransito.com.br/Home/IndexMenu?municipio=7233" },
+      { nome: "Vinhedo", url: "https://sistemas.cobrasin.com.br/multas-municipe/home.action?municipio=2" },
+      { nome: "Viradouro", url: "https://viradouro.sipladu.com.br" },
+      { nome: "Votorantim", url: "https://votorantim.sipladu.com.br" }
+    ]
+  }
+];
+
+const container = document.getElementById("main-container");
+
+function normalizarTexto(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function renderPortal(dadosFiltrados) {
+    container.innerHTML = "";
+    
+    dadosFiltrados.forEach(secao => {
+        if (secao.links.length === 0) return;
+
+        const title = document.createElement("h2");
+        title.className = "section-title";
+        title.innerText = secao.secao;
+        container.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        secao.links.forEach(item => {
+            grid.innerHTML += `
+            <div class="card">
+                <a href="${item.url || '#'}" target="${item.url ? '_blank' : '_self'}">
+                    <div class="title-link">${item.nome}</div>
+                    <div class="link-text">${item.url ? 'Acessar portal oficial →' : 'Link indisponível'}</div>
+                </a>
+            </div>`;
+        });
+
+        container.appendChild(grid);
+    });
+}
+
+renderPortal(portalData);
+
+document.getElementById("busca").addEventListener("input", function() {
+    const termoBusca = normalizarTexto(this.value);
+
+    const dadosFiltrados = portalData.map(secao => {
+        const linksFiltrados = secao.links.filter(link => {
+            return normalizarTexto(link.nome).includes(termoBusca) || 
+                   normalizarTexto(secao.secao).includes(termoBusca);
+        });
+
+        return {
+            secao: secao.secao,
+            links: linksFiltrados
+        };
+    });
+
+    renderPortal(dadosFiltrados);
+});
+</script>
+
+</body>
+</html>
